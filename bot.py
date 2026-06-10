@@ -92,6 +92,8 @@ def run_claude(prompt, resume=True):
         cwd=STATE["cwd"],
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
         timeout=TASK_TIMEOUT,
     )
     out = (proc.stdout or "").strip()
