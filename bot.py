@@ -60,8 +60,10 @@ def tg(method, **params):
         r = requests.post(f"{API}/{method}", json=params, timeout=70)
         return r.json()
     except Exception as e:
-        print("telegram error:", e, flush=True)
-        return {"ok": False, "error": str(e)}
+        # requests puts the URL (which contains the bot token) in its error text
+        err = str(e).replace(TOKEN, "<token>") if TOKEN else str(e)
+        print("telegram error:", err, flush=True)
+        return {"ok": False, "error": err}
 
 
 def send(chat_id, text):
